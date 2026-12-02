@@ -40,8 +40,8 @@ What that lets you say (one sentence): The agent interval 0.801 andd 0.974 is hi
 
 | design | chance of 5 correct in a row | expected wrong invoices per night |
 |---|---|---|
-| agent | 0.925 |  |
-| workflow | 0.650 | |
+| agent | 0.6772 |  |
+| workflow | 0.1160 | |
 
 ### 1e. Decision (at most 150 words)
 
