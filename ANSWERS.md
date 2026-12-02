@@ -110,13 +110,13 @@ Why (at most 40 words): In an agent loop the whole context is resent at every st
 
 ### Q3
 
-Number:
-Why (at most 40 words):
+Number: 1603.89 (G_0 = 400 + 0.95·(−400) + 0.95²·900 + 0.95³·900 = 400 − 380 + 812.25 + 771.64)
+Why (at most 40 words): With γ = 0 the agent cares only about the immediate reward R_1. It ignores later consequences, such as fraud, penalties or lost suppliers, so short-term gains can destroy long-term business value.
 
 ### Q4
 
-Number:
-Why (at most 40 words):
+Number: −104 400 KZT per night (the reward prefers fast, 300 > 210: 234 correct × 400 = 93 600; 66 wrong × 3000 = 198 000; 93 600 − 198 000 = −104 400)
+Why (at most 40 words): Reward +400 for each correctly closed invoice and −3000 for each wrongly closed one, checked by audit. The agent could still game it by closing only easy invoices, leaving hard ones open, or exploiting gaps in the audit sample
 
 ### Q5
 
