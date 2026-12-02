@@ -31,8 +31,8 @@ All final wording in ANSWERS.md was reviewed by me, and I take responsibility fo
 
 | design | uncached input tokens | cached tokens | output tokens | cost of one invoice | cost per night | cost per year |
 |---|---|---|---|---|---|---|
-| agent | 5068 | 20657 | 1290 | 0.0135837 | 19.70 | 7189.17 |
-| workflow | 2360 | 4043 | 510 | 0.0053143 | 7.71 | 2812.59 |
+| agent | 5068 | 20657 | 1290 | 0.0135837 | 19.696365 | 7189.17 |
+| workflow | 2360 | 4043 | 510 | 0.0053143 | 7.705735 | 2812.59 |
 
 ### 1c. Success on the test invoices
 
@@ -60,8 +60,7 @@ What that lets you say (one sentence): The agent interval 0.801 andd 0.974 is hi
 
 Chosen design (agent / workflow / hybrid): hybrid
 
-(Your decision, using cost, intervals, the invoice types and reliability. Say what you give up.)
-Hybrid. KZT invoices 40% of the night, 580 per night go to the workflow. Both systems got 15/16, so the agent's higher cost 0.0136 vs 0.0053 USD per invoice gives no benefit here. USD and messy invoices go to the agent. Messy invoices are the hardest type: the workflow got 2/12, while the agent got 10/12. Their intervals do not overlap. Overall, the agent also performed better 0.80–0.97 vs 0.50–0.78, but the USD and KZT samples are too small to prove a difference. The hybrid costs about 14.90 USD per night 5,439 USD per year, compared with 19.70 USD for the agent alone, with the same expected 109 wrong invoices per night. I give up a simpler system and some savings because most invoices still use the more expensive agent. Handwritten and mixed-language invoices were not tested, so they go to a human until the system proves reliable enough 
+KZT invoices 40% of the night, 580 per night go to the workflow. Both systems got 15/16, so the agent's higher cost 0.0136 vs 0.0053 USD per invoice gives no benefit here. USD and messy invoices go to the agent. Messy invoices are the hardest type: the workflow got 2/12, while the agent got 10/12. Their intervals do not overlap. Overall, the agent also performed better 0.80–0.97 vs 0.50–0.78, but the USD and KZT samples are too small to prove a difference. The hybrid costs about 14.90 USD per night 5.439 USD per year, compared with 19.70 USD for the agent alone, with the same expected 109 wrong invoices per night. I give up a simpler system and some savings because most invoices still use the more expensive agent. Handwritten and mixed-language invoices were not tested, so they go to a human until the system proves reliable enough. 
 
 ## Part 2: The harness that says no
 
@@ -136,7 +135,7 @@ With γ = 0 the agent cares only about the immediate reward R_1. It ignores late
 Number: -104400
 
 Why (at most 40 words):
-Reward +400 for each correctly closed invoice and −3000 for each wrongly closed one, checked by audit. The agent could still game it by closing only easy invoices, leaving hard ones open, or exploiting gaps in the audit sample
+Reward +400 for each correctly closed invoice and -3000 for each wrongly closed one, checked by audit. The agent could still game it by closing only easy invoices, leaving hard ones open, or exploiting gaps in the audit sample
 
 ### Q5
 
