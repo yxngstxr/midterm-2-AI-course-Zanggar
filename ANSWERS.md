@@ -48,6 +48,7 @@ What that lets you say (one sentence): The agent interval 0.801 andd 0.974 is hi
 Chosen design (agent / workflow / hybrid):
 
 (Your decision, using cost, intervals, the invoice types and reliability. Say what you give up.)
+Hybrid. KZT invoices 40% of the night, 580 per night go to the workflow. Both systems got 15/16, so the agent's higher cost 0.0136 vs 0.0053 USD per invoice gives no benefit here. USD and messy invoices go to the agent. Messy invoices are the hardest type: the workflow got 2/12, while the agent got 10/12. Their intervals do not overlap. Overall, the agent also performed better 0.80–0.97 vs 0.50–0.78, but the USD and KZT samples are too small to prove a difference. The hybrid costs about $14.90 per night $5,439 per year, compared with $19.70 for the agent alone, with the same expected 109 wrong invoices per night. I give up a simpler system and some savings because most invoices still use the more expensive agent. Handwritten and mixed-language invoices were not tested, so they go to a human until the system proves reliable enough 
 
 ## Part 2: The harness that says no
 
