@@ -100,13 +100,13 @@ Remaining risk: injected text can still steer allowed internal actions, such as 
 
 ### Q1
 
-Number:
+Number: 5.75 (high: 4870 / 0.72 = 6763.9 tokens per correct answer; low: 800 / 0.68 = 1176.5; 6763.9 / 1176.5 = 5.75)
 Why (at most 40 words):
-
+Accuracy rose only 4 points while tokens grew about 6 times. Extra thinking adds cost and latency, can overthink or drift, and gives diminishing returns. Spend reasoning only where the task needs it.
 ### Q2
 
-Number:
-Why (at most 40 words):
+Number: 10 200 tokens (design X: 281 descriptions + 13 400 bodies = 13 681; skill loading: 281 + 3200 = 3 481; 13 681 − 3 481 = 10 200)
+Why (at most 40 words): In an agent loop the whole context is resent at every step, so unused skill bodies would be paid for again and again. They also fill the context window and distract the model
 
 ### Q3
 
