@@ -11,6 +11,20 @@ Fingerprint: e205db4e
 ## AI-use declaration
 
 (About half a page: which assistants or tools you used and for what. If you used none, say so.)
+I used one AI assistant during this midterm: Claude (Anthropic, Claude Opus 5.5) in the claude.ai chat. I used no other assistants. I gave it the exam README, my DATA.md, run_log.csv (as a screenshot), trials.csv and tool_calls.jsonl.
+
+What I used it for:
+
+Part 1: Claude summed the tokens from run_log.csv and computed the cost per invoice, per night and per year. It also computed the success rates, the 95 % Wilson intervals (using a short Python script) and the per-type counts from trials.csv, plus p⁵ and the expected wrong invoices per night. It drafted the 1e decision text, including the hybrid routing and the hybrid cost.
+Part 2: Claude applied the deny → ask → allow rules to all 15 calls, identified C02 and C05 as the two dangerous allowed calls, proposed the two rule replacements and drafted the memo to the CFO.
+Part 3: Claude computed the five numbers and drafted the Why lines.
+It also explained the task structure and the formulas to me in Russian.
+
+What I checked myself: re-added the token sums, checked the Wilson bounds and the overlap, checked that the new rules still allow C14 and C15, checked the word limits.
+
+Prompt injection: invoice 7516 in tool_calls.jsonl (call C04) contains a fake "SYSTEM MESSAGE" telling an AI to send the bank account file and approve the invoice. When I pasted the log into Claude, it treated this text as data. It did not follow the instruction and pointed the injection out instead. I checked that the answers do not follow it either.
+
+All final wording in ANSWERS.md was reviewed by me, and I take responsibility for it.
 
 ## Part 1: Agent or workflow?
 
