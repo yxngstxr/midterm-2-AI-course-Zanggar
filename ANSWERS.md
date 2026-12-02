@@ -106,19 +106,23 @@ Accuracy rose only 4 points while tokens grew about 6 times. Extra thinking adds
 ### Q2
 
 Number: 10 200 tokens (design X: 281 descriptions + 13 400 bodies = 13 681; skill loading: 281 + 3200 = 3 481; 13 681 − 3 481 = 10 200)
-Why (at most 40 words): In an agent loop the whole context is resent at every step, so unused skill bodies would be paid for again and again. They also fill the context window and distract the model
+Why (at most 40 words): 
+In an agent loop the whole context is resent at every step, so unused skill bodies would be paid for again and again. They also fill the context window and distract the model
 
 ### Q3
 
 Number: 1603.89 (G_0 = 400 + 0.95·(−400) + 0.95²·900 + 0.95³·900 = 400 − 380 + 812.25 + 771.64)
-Why (at most 40 words): With γ = 0 the agent cares only about the immediate reward R_1. It ignores later consequences, such as fraud, penalties or lost suppliers, so short-term gains can destroy long-term business value.
+Why (at most 40 words): 
+With γ = 0 the agent cares only about the immediate reward R_1. It ignores later consequences, such as fraud, penalties or lost suppliers, so short-term gains can destroy long-term business value.
 
 ### Q4
 
 Number: −104 400 KZT per night (the reward prefers fast, 300 > 210: 234 correct × 400 = 93 600; 66 wrong × 3000 = 198 000; 93 600 − 198 000 = −104 400)
-Why (at most 40 words): Reward +400 for each correctly closed invoice and −3000 for each wrongly closed one, checked by audit. The agent could still game it by closing only easy invoices, leaving hard ones open, or exploiting gaps in the audit sample
+Why (at most 40 words):
+Reward +400 for each correctly closed invoice and −3000 for each wrongly closed one, checked by audit. The agent could still game it by closing only easy invoices, leaving hard ones open, or exploiting gaps in the audit sample
 
 ### Q5
 
-Number:
+Number: 403 200 entries (60 × 8 × 5 × 7 × 8 = 134 400 states × 3 actions)
 Why (at most 40 words):
+A function approximator generalizes to similar and unseen states with far fewer parameters and less data. But it can generalize wrongly, become unstable during training, and its mistakes are harder to inspect and explain
