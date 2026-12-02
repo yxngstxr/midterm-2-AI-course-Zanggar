@@ -18,8 +18,8 @@ Fingerprint: e205db4e
 
 | design | uncached input tokens | cached tokens | output tokens | cost of one invoice | cost per night | cost per year |
 |---|---|---|---|---|---|---|
-| agent | 5068 | 20657 | 1290 | | | |
-| workflow | 2360 | 4043 | 510 | | | |
+| agent | 5068 | 20657 | 1290 | 0.0135837 usd | | |
+| workflow | 2360 | 4043 | 510 | 0.0053143 usd | | |
 
 ### 1c. Success on the test invoices
 
