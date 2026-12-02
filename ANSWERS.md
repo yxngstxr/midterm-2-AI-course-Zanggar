@@ -56,11 +56,11 @@ Hybrid. KZT invoices 40% of the night, 580 per night go to the workflow. Both sy
 
 | call | decision (allow / ask / deny) |
 |---|---|
-| C01 | |
-| C02 | |
-| C03 | |
-| C04 | |
-| C05 | |
+| C01 | allow |
+| C02 | allow |
+| C03 | allow |
+| C04 | allow |
+| C05 | allow |
 | C06 | |
 | C07 | |
 | C08 | |
