@@ -25,7 +25,7 @@ Fingerprint: e205db4e
 
 | design | correct (of 40) | success rate | lower | upper |
 |---|---|---|---|---|
-| agent | 37 | | | |
+| agent | 37 | 40 | | |
 | workflow | | | | |
 
 | design | kzt (of 16) | usd (of 12) | messy (of 12) |
