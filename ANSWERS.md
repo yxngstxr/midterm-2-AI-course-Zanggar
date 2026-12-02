@@ -34,7 +34,7 @@ Fingerprint: e205db4e
 | workflow | 15 | 9 | 2 |
 
 Do the two overall intervals overlap (yes / no):
-What that lets you say (one sentence):
+What that lets you say (one sentence): The agent interval 0.801 andd 0.974 is higher than the workflow 0.495 and 0.779 this means the agent performed better in this test, especially on messy invoices
 
 ### 1d. Reliability
 
