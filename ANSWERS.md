@@ -31,7 +31,7 @@ Fingerprint: e205db4e
 | design | kzt (of 16) | usd (of 12) | messy (of 12) |
 |---|---|---|---|
 | agent | 15 | 12 | |
-| workflow | 15 | 12 | |
+| workflow | 15 | 9 | |
 
 Do the two overall intervals overlap (yes / no):
 What that lets you say (one sentence):
