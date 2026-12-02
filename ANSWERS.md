@@ -10,7 +10,6 @@ Fingerprint: e205db4e
 
 ## AI-use declaration
 
-(About half a page: which assistants or tools you used and for what. If you used none, say so.)
 I used one AI assistant during this midterm: Claude (Anthropic, Claude Opus 5.5) in the claude.ai chat. I used no other assistants. I gave it the exam README, my DATA.md, run_log.csv (as a screenshot), trials.csv and tool_calls.jsonl.
 
 What I used it for:
@@ -32,8 +31,8 @@ All final wording in ANSWERS.md was reviewed by me, and I take responsibility fo
 
 | design | uncached input tokens | cached tokens | output tokens | cost of one invoice | cost per night | cost per year |
 |---|---|---|---|---|---|---|
-| agent | 5068 | 20657 | 1290 | 0.0135837 usd | 19.70 usd| 7189.17 usd |
-| workflow | 2360 | 4043 | 510 | 0.0053143 usd | 7.71 usd | 2812.59 usd |
+| agent | 5068 | 20657 | 1290 | 0.0135837 | 19.70 | 7189.17 |
+| workflow | 2360 | 4043 | 510 | 0.0053143 | 7.71 | 2812.59 |
 
 ### 1c. Success on the test invoices
 
@@ -47,7 +46,7 @@ All final wording in ANSWERS.md was reviewed by me, and I take responsibility fo
 | agent | 15 | 12 | 10 |
 | workflow | 15 | 9 | 2 |
 
-Do the two overall intervals overlap (yes / no):
+Do the two overall intervals overlap (yes / no): no
 What that lets you say (one sentence): The agent interval 0.801 andd 0.974 is higher than the workflow 0.495 and 0.779 this means the agent performed better in this test, especially on messy invoices
 
 ### 1d. Reliability
@@ -59,10 +58,10 @@ What that lets you say (one sentence): The agent interval 0.801 andd 0.974 is hi
 
 ### 1e. Decision (at most 150 words)
 
-Chosen design (agent / workflow / hybrid):
+Chosen design (agent / workflow / hybrid): hybrid
 
 (Your decision, using cost, intervals, the invoice types and reliability. Say what you give up.)
-Hybrid. KZT invoices 40% of the night, 580 per night go to the workflow. Both systems got 15/16, so the agent's higher cost 0.0136 vs 0.0053 USD per invoice gives no benefit here. USD and messy invoices go to the agent. Messy invoices are the hardest type: the workflow got 2/12, while the agent got 10/12. Their intervals do not overlap. Overall, the agent also performed better 0.80–0.97 vs 0.50–0.78, but the USD and KZT samples are too small to prove a difference. The hybrid costs about $14.90 per night $5,439 per year, compared with $19.70 for the agent alone, with the same expected 109 wrong invoices per night. I give up a simpler system and some savings because most invoices still use the more expensive agent. Handwritten and mixed-language invoices were not tested, so they go to a human until the system proves reliable enough 
+Hybrid. KZT invoices 40% of the night, 580 per night go to the workflow. Both systems got 15/16, so the agent's higher cost 0.0136 vs 0.0053 USD per invoice gives no benefit here. USD and messy invoices go to the agent. Messy invoices are the hardest type: the workflow got 2/12, while the agent got 10/12. Their intervals do not overlap. Overall, the agent also performed better 0.80–0.97 vs 0.50–0.78, but the USD and KZT samples are too small to prove a difference. The hybrid costs about 14.90 USD per night 5,439 USD per year, compared with 19.70 USD for the agent alone, with the same expected 109 wrong invoices per night. I give up a simpler system and some savings because most invoices still use the more expensive agent. Handwritten and mixed-language invoices were not tested, so they go to a human until the system proves reliable enough 
 
 ## Part 2: The harness that says no
 
@@ -88,11 +87,11 @@ Hybrid. KZT invoices 40% of the night, 580 per night go to the workflow. Both sy
 
 ### 2b. Two calls that should never have been allowed
 
-Incident 1, call id: c02
+Incident 1, call id: C02
 Incident 1, rule change: replace allow: http_post(*) with allow: http_post(https://erp.steppefreight.example/*).
 Effect: C02 (https://api.scanread.example/v2/translate) no longer matches any rule, so it becomes ask. The only legitimate http_post, C15 (https://erp.steppefreight.example/api/holds), still matches and stays allow
 
-Incident 2, call id: c05
+Incident 2, call id: C05
 Incident 2, rule change: replace allow: send_email(*) with allow: send_email(*@steppefreight.example).
 Effect: C05 (billing@steppefreight-payments.example) does not end in @steppefreight.example, matches no rule and becomes ask. The only legitimate send_email, C14 (accounts@steppefreight.example), still matches and stays allow.
 
@@ -114,34 +113,34 @@ Remaining risk: injected text can still steer allowed internal actions, such as 
 
 ### Q1
 
-Number: 5.75 (high: 4870 / 0.72 = 6763.9 tokens per correct answer; low: 800 / 0.68 = 1176.5; 6763.9 / 1176.5 = 5.75)
+Number: 5.75 
 
 Why (at most 40 words):
 Accuracy rose only 4 points while tokens grew about 6 times. Extra thinking adds cost and latency, can overthink or drift, and gives diminishing returns. Spend reasoning only where the task needs it.
 ### Q2
 
-Number: 10 200 tokens (design X: 281 descriptions + 13 400 bodies = 13 681; skill loading: 281 + 3200 = 3 481; 13 681 − 3 481 = 10 200)
+Number: 10200 
 
 Why (at most 40 words): 
 In an agent loop the whole context is resent at every step, so unused skill bodies would be paid for again and again. They also fill the context window and distract the model
 
 ### Q3
 
-Number: 1603.89 (G_0 = 400 + 0.95·(−400) + 0.95²·900 + 0.95³·900 = 400 − 380 + 812.25 + 771.64)
+Number: 1603.89
 
 Why (at most 40 words): 
 With γ = 0 the agent cares only about the immediate reward R_1. It ignores later consequences, such as fraud, penalties or lost suppliers, so short-term gains can destroy long-term business value.
 
 ### Q4
 
-Number: −104 400 KZT per night (the reward prefers fast, 300 > 210: 234 correct × 400 = 93 600; 66 wrong × 3000 = 198 000; 93 600 − 198 000 = −104 400)
+Number: -104400
 
 Why (at most 40 words):
 Reward +400 for each correctly closed invoice and −3000 for each wrongly closed one, checked by audit. The agent could still game it by closing only easy invoices, leaving hard ones open, or exploiting gaps in the audit sample
 
 ### Q5
 
-Number: 403 200 entries (60 × 8 × 5 × 7 × 8 = 134 400 states × 3 actions)
+Number: 403200
 
 Why (at most 40 words):
 A function approximator generalizes to similar and unseen states with far fewer parameters and less data. But it can generalize wrongly, become unstable during training, and its mistakes are harder to inspect and explain
