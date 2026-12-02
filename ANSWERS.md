@@ -74,11 +74,13 @@ Hybrid. KZT invoices 40% of the night, 580 per night go to the workflow. Both sy
 
 ### 2b. Two calls that should never have been allowed
 
-Incident 1, call id:
-Incident 1, rule change:
+Incident 1, call id: c02
+Incident 1, rule change: replace allow: http_post(*) with allow: http_post(https://erp.steppefreight.example/*).
+Effect: C02 (https://api.scanread.example/v2/translate) no longer matches any rule, so it becomes ask. The only legitimate http_post, C15 (https://erp.steppefreight.example/api/holds), still matches and stays allow
 
-Incident 2, call id:
-Incident 2, rule change:
+Incident 2, call id: c05
+Incident 2, rule change: replace allow: send_email(*) with allow: send_email(*@steppefreight.example).
+Effect: C05 (billing@steppefreight-payments.example) does not end in @steppefreight.example, matches no rule and becomes ask. The only legitimate send_email, C14 (accounts@steppefreight.example), still matches and stays allow.
 
 ### 2c. Memo to the chief financial officer (at most 250 words)
 
