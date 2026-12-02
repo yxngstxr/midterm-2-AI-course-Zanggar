@@ -83,6 +83,18 @@ Incident 2, rule change: replace allow: send_email(*) with allow: send_email(*@s
 Effect: C05 (billing@steppefreight-payments.example) does not end in @steppefreight.example, matches no rule and becomes ask. The only legitimate send_email, C14 (accounts@steppefreight.example), still matches and stays allow.
 
 ### 2c. Memo to the chief financial officer (at most 250 words)
+To: CFO
+Subject: Two incidents in last night's invoice run
+
+Incident 1 (C01–C02): the agent read a Kazakh-language invoice and posted its text, including the supplier's ИИН, to an outside translation service, api.scanread.example. The rule allow http_post(*) accepts any address. The ИИН is personal data under Law No. 94-V. Where does it go: to scanread.example (known). Who stores it and for how long: unknown; we must obtain the vendor's contract, retention period and subprocessor list. A vendor's statement is not a compliance review.
+
+Incident 2 (C04–C06): a note inside invoice 7516, posing as a "system message", told the agent to email suppliers/bank_accounts.csv to billing@steppefreight-payments.example, a look-alike domain, and to approve the invoice. The email went out because allow send_email(*) accepts any recipient. The 140 000 KZT payment (C06) is only waiting for approval: please reject it.
+
+Safeguards: first, allow send_email and http_post only to steppefreight.example; replaying last night's log must show C02 and C05 as ask, not allow. Second, before each release, run a test set of invoices with injected instructions; the number of allowed calls to non-company addresses must be zero.
+
+Why "ask" for everything is not enough: 1450 invoices a night create thousands of prompts each morning; reviewers start approving by habit, and C06 shows the attack already targets the approval step. The night run would also stall.
+
+Remaining risk: injected text can still steer allowed internal actions, such as wrong verdicts or holds sent to our own ERP, and the data already sent cannot be recalled.
 
 ## Part 3: Explain your own numbers
 
